@@ -5,7 +5,7 @@ import Breadcrums from "../components/Breadcrums";
 import Loading from "../assets/Loading4.webm"
 import { IoCartOutline } from "react-icons/io5";
 import { useCart } from "../context/CartContext";
-
+import products from "../data/products";
 
 const SingleProduct = () => {
   const [quantity, setQuantity] = useState(1);
@@ -13,23 +13,38 @@ const SingleProduct = () => {
   const {addToCart} = useCart()
   const params = useParams()
 
-  const getSingleProduct = async () => {
-    try {
-      const res = await axios.get(`https://fakestoreapi.in/api/products/${params.id}`)
-      const product = res.data.product
-      setSingleProduct(product)
-      console.log(product);
+//   const getSingleProduct = async () => {
+//     // https://fakestoreapi.in/api/products/${params.id}
+//     try {
+//      const res = await axios.get(
+//    `https://fakestoreapi.in/api/products/${params.id}`
+// );
+//       const product = res.data.product
+//       setSingleProduct(product)
+//       console.log(product);
 
 
-    } catch (error) {
-      console.log(error);
+//     } catch (error) {
+//       console.log(error);
 
-    }
-  }
-  useEffect(() => {
-    getSingleProduct()
-    window.scrollTo(0,0);
-  }, [])
+//     }
+//   }
+useEffect(() => {
+  getSingleProduct();
+  window.scrollTo(0, 0);
+}, [params.id]);
+
+const getSingleProduct = () => {
+  const product = products.find(
+    (item) => item.id === Number(params.id)
+  );
+
+  setSingleProduct(product);
+};
+  // useEffect(() => {
+  //   getSingleProduct()
+  //   window.scrollTo(0,0);
+  // }, [])
 
   const OriginalPrice = Math.round(singleProduct.price + (singleProduct.price * singleProduct.discount / 100))
   return (
@@ -44,12 +59,17 @@ const SingleProduct = () => {
               alt={singleProduct.title}
               className="rounded-2xl w-full object-cover "
             />
+            {/* <img
+    src={singleProduct.images?.[0]}
+    alt={singleProduct.title}
+    className="rounded-2xl w-full object-cover"
+/> */}
           </div>
 
           {/* Product Details */}
           <div className="flex flex-col gap-6">
             <h1 className="md:text-3xl text-xl font-bold text-gray-800">{singleProduct.title}</h1>
-            <div className="text-gray-700">{singleProduct.brand?.toUpperCase()} /{singleProduct.category?.toUpperCase()} /{singleProduct.model}</div>
+      <div className="text-gray-700">{singleProduct.brand?.toUpperCase()} /{singleProduct.category?.toUpperCase()} /{singleProduct.model}</div>
             <p className="text-xl text-red-500 font-bold ">${singleProduct.price} <span className="line-through text-gray-700">${OriginalPrice}</span> <span className="bg-red-500 text-white p-2 rounded-md">{singleProduct.discount}% discount</span></p>
             <p className="text-gray-600">
               {singleProduct.description}

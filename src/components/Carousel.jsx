@@ -43,7 +43,7 @@ const Carousel = () => {
     <div className=''>
     <Slider {...settings} className=' mx-auto  '>
       { 
-        data?.slice(0, 7)?.map((item, index) => {
+        data?.slice(5, 10)?.map((item, index) => {
           return <div key={index} className='bg-gradient-to-r  from-[#0f0c29] via-[#2b5263] to-[#363e24]  -z-10'>
             <div className=' flex flex-col md:flex-row gap-10 justify-center h-[350px] items-center my-20 md:my-0 px-4'>
 
@@ -54,7 +54,7 @@ const Carousel = () => {
                 <button className='bg-gradient-to-r from-orange-500 to-gray-500 text-white px-3 py-2 rounded-md cursor-pointer mt-2' onClick={() => navigate(`/products/${item.id}`)}>Shop Now</button>
               </div>
               <div className=''>
-                <img src={item.image} alt="" className=' rounded-full  w-[450px] hover:scale-105 transition-all shadow-2xl shadow-red-400' onClick={() => navigate(`/products/${item.id}`)} />
+                <img src={item.image} alt="" className=' rounded-full  w-[350px] h-[300px] hover:scale-105 bg-cover transition-all shadow-2xl shadow-red-400' onClick={() => navigate(`/products/${item.id}`)} />
 
               </div>
             </div>

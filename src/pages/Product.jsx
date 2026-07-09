@@ -38,11 +38,16 @@ const Product = () => {
 
     const filteredData = data?.filter((item) =>
         item.title.toLowerCase().includes(search.toLowerCase()) &&
-        (category === "All" || item.category === category) &&
-        (brand === "All" || item.brand === brand) &&
+       (category === "All" || item.category?.name === category) &&
         item.price >= priceRange[0] && item.price <= priceRange[1]
     )
-
+// const filteredData = data?.filter(
+//   (item) =>
+//     item.title.toLowerCase().includes(search.toLowerCase()) &&
+//     (category === "All" || item.category?.name === category) &&
+//     item.price >= priceRange[0] &&
+//     item.price <= priceRange[1]
+// );
 
 
     const dynamicPage = Math.ceil(filteredData?.length / 8)
@@ -75,6 +80,10 @@ const Product = () => {
     }
 
     const categoryOnlyData = getUniqueData(data, "category")
+//     const categoryOnlyData = [
+//   "All",
+//   ...new Set(data?.map((item) => item.category?.name))
+// ];
     const brandOnlyData = getUniqueData(data, "brand")
 
     return (
