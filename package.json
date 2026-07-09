@@ -1,13 +1,13 @@
 {
-  "name": "ecommerce",
-  "homepage": "https://Shubham-agrahari21.github.io/NovaBuy-website/",
+ 
+  "name": "novabuy-ecommerce-website",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "homepage": "https://shubham-agrahari21.github.io/NovaBuy-Ecommerce-Website/",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
